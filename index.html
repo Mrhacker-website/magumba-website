@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>my login system</title>
+        <style>
+            body{
+                margin: auto;
+            }
+            .form1{
+                background-color: rgb(219, 170, 154);
+                margin: 120px auto;
+                padding: 15px;
+                width: 300px;
+                border-radius: 10px;
+                display: block;
+            }
+            input{
+                width: 280px;
+                border-radius: 10px;
+            }
+            .contact{
+            animation: contact 10s infinite alternate;
+            width: 300px;
+            text-align: center;
+        }
+        @keyframes contact{
+            0%{
+                transform:translateY(10px);
+                
+            }
+            50%{
+                transform: translateX(-200px);
+            }
+            100%{
+                transform: translateZ(200px);
+            }
+        }
+
+        .home1{
+            animation: home1 4s infinite alternate;
+        }
+        @keyframes home1{
+            0%{
+                transform:translateY(0px) rotate(-2deg);
+                
+            }
+            50%{
+                transform: translateX(0px) rotate(2deg);
+            }
+            100%{
+                transform: translateZ(20px) rotate(-2deg);
+            }
+        }
+        .home3{
+                background-color: white;
+                margin: 20px auto;
+                padding: 0px;
+                width: 700px;
+                border-radius: 10px;
+                display: block;
+               color: blue;
+               text-align: center;
+            }
+        
+
+            .home3{
+            animation: home3 10s infinite alternate;
+        }
+        @keyframes home3{
+            0%{
+                transform:translateY(-60px);
+                
+            }
+            50%{
+                transform: translateX(0px);
+            }
+            100%{
+                transform: translateZ(60px);
+            }
+        }
+
+        </style>
+    </head>
+    <body>
+        <h1 class="home1" style="text-align: center;color: blueviolet;">WELCOME BACK! <br> <br><br>To <strong style="color: fuchsia;">Magumba</strong> educational <strong style="color: indianred;">Resources</strong> webpage.  </h1><br><br>
+        <h3 style="color: rgb(8, 146, 38);text-align: center;">Enter your Email and Password to login</h3>
+        <h3 style="color: rgb(206, 45, 184);text-align: center;">(Ingiza Email na Nywira zako kuingia)</h3>
+        <form class="form1">
+
+            <h3 style="color: blue; text-align: center;">Login</h3><br>
+            <label style="display: block;">Email:</label>
+            <input type="email" id="loginEmail" required>
+            <br><br>
+            <label style="display: block;">Password:</label>
+            <input type="password" id="loginPassword" required>
+            <br><br>
+            <button type="button" onclick="login()" style="width: 290px;color:white; background-color: rgb(88, 140, 238); border-radius: 10px;">Login</button>
+             <br><br><br>
+             <p style="text-align: center;">Don't have an account?.    <a href="register.html">Sign Up</a></p>
+
+        </form>
+        
+        <br><br><br>
+        <div class="home3">
+        <h2 style="text-align: center; color: darkviolet;">Jipatie Notes za sekondari vidato vyote na past papers zote za mtaala mpya</h2>
+        <h3>Form One mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+        <h3>Form two mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+        <h3>Form three mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+        <h3> Form four mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+        <h3> Form five mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+        <h3> Form six mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+        <h3> Practicals mtaala wa zamani na mtaala mpya pamoja na past paper</h3>
+       </div>
+        
+        <div class="contact" style="color: #1313b6; background-color: rgb(252, 253, 255);margin: 10px auto;width: 300px;border-radius: 10px;padding: 18px;">
+            <h2 style="text-align: center; color: darkorange;">contact us via:</h2>  
+        <address>Yohana Gida Magumba website developer.</address><br>
+        <address>yohanagida3@gmail.com</address><br>
+        <address>+255625384926</address><br>
+        <address>+255708997047</address><br>
+        <address>+255752529704</address>
+        </div>
+
+        <script>
+            function login(){
+                let email = document.getElementById("loginEmail").value;
+                let password = document.getElementById("loginPassword").value;
+               
+                let savedEmail = localStorage.getItem("email");
+                let savedPassword = localStorage.getItem("password");
+
+                if(
+                    email === savedEmail && password === savedPassword )
+                    {
+                    alert("Login successful!");
+                    window.location.href = "home.html";
+                }
+                else{
+                    alert("Incorrect Email or Password!"
+                    );
+                }
+
+            }
+        </script>
+    </body>
+</html>
