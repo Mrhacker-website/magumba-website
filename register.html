@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>create account</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            
+
+            .body{
+                background: white;
+                margin: auto;
+            }
+
+           .form1{
+            background-color: wheat;
+            width: 300px ;
+            padding: 25px;
+            margin: 110px auto;
+            border-radius: 10px;
+           }
+           input{
+            border-radius: 10px;
+            width: 290px;
+        }
+
+        .contact{
+            animation: contact 5s infinite alternate;
+            width: 300px;
+            text-align: center;
+        }
+        @keyframes contact{
+            0%{
+                transform:translateY(0px) rotate(3deg);
+                
+            }
+            50%{
+                transform: translateX(0px) rotate(-3deg);
+            }
+            100%{
+                transform: translateZ(0px) rotate(3deg);
+            }
+        }
+
+        .home1{
+            animation: home1 10s infinite alternate;
+        }
+        @keyframes home1{
+            0%{
+                transform:translateY(0px) rotate(2deg);
+                
+            }
+            50%{
+                transform: translateX(0px) rotate(-2deg);
+            }
+            100%{
+                transform: translateZ(0px) rotate(2deg);
+            }
+        }
+        .home2{
+            animation: home2 10s infinite alternate;
+        }
+        @keyframes home2{
+            0%{
+                transform:translateY(40px) rotate();
+                
+            }
+            50%{
+                transform: translateX(0px) rotate();
+            }
+            100%{
+                transform: translateZ(0px) rotate();
+            }
+        }
+
+
+          
+        </style>
+    </head>
+    <body>
+        <br><br><br>
+        <h1 class="home2" style="color: darkviolet;text-align: center;">WELCOME TO <strong style="color: lightsalmon;">MAGUMBA <b style="color: magenta;">EDUCATIONAL</b>  RESOURCES</strong> WEBSITE</h1><br><br>
+        <h2  class="home1"  style="color: rgb(37, 21, 182);text-align: center;">To access this webpage, Register or create your account </h2>
+        <h2  class="home1"  style="color: rgb(245, 38, 193);text-align: center;">(kuingia kwenye website, Jisajili au tengeneza akaunti yako) </h2>
+        <form class="form1" >
+            <h3 style="text-align: center; color: blue;">Sign Up</h3>
+            <br>
+            <label style="display: block;color: blue;">Full Name:</label>
+            <input type="text" id="name" required>
+            <br><br>
+            <label style="color: blue; display: block;">Email:</label>
+            <input type="email" id="email" required>
+            <br><br>
+            <label style="color: blue; display: block;">Password:</label>
+            <input type="password" id="password" required>
+            <br><br><br>
+            <button type="button" style="background-color: rgb(11, 85, 196);color: white;border-radius: 10px;width: 290px;justify-items: center;cursor: pointer;" onclick="register()">Register</button>
+            <br><br><br>
+            <p style="text-align: center;">Already have an account?.    <a href="index.html">Login</a></p>
+        </form>
+            
+        <script>
+            function register() {
+                let name = document.getElementById("name").value;
+                let email = document.getElementById("email").value;
+                let password = document.getElementById("password").value;
+
+                if(name && email && password) {
+                    localStorage.setItem("username", name);
+                    localStorage.setItem("email", email);
+                    localStorage.setItem("password", password);
+
+                    alert("registration successfull");
+                    window.location.href = "index.html";
+
+                }
+                else{
+                    alert("Please fill all fields!");
+                }
+
+            }
+        </script>
+       <br><br>
+      
+        <div class="contact" style="color: #0b0ba0; background-color: rgb(254, 254, 255);margin: 10px auto;width: 300px;border-radius: 10px;padding: 18px;">
+        <h2 style="text-align: center; color: darkorange;">For any help please contact us via:</h2>
+        <address>Yohana Gida Magumba website developer.</address><br>
+        <address>yohanagida3@gmail.com</address><br>
+        <address>+255625384926</address><br>
+        <address>+255708997047</address><br>
+        <address>+255752529704</address>
+        </div>
+    </body>
+</html>
